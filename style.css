@@ -1,0 +1,205 @@
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --gap: 1.4%;
+  --orange: #ee6211;
+  --green: #94c705;
+  --teal: #2bccc4;
+  --dark: #333333;
+  --text: #111111;
+}
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Open Sans", Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+a { color: inherit; }
+
+.container {
+  width: 78%;
+  max-width: 47.5rem;
+  margin: 0 auto;
+}
+
+main { flex: 1 0 auto; }
+
+/* ---------- Header ---------- */
+.header { padding: 1rem 0; }
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #b5b5b5;
+  text-decoration: none;
+}
+
+.nav { display: flex; gap: 1.6rem; }
+.nav a { font-size: 0.8rem; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+
+/* ---------- Intro ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3vh 0 4vh;
+}
+
+.intro__title {
+  margin: 0 0 2.5vh;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+.intro__text {
+  width: 75%;
+  margin: 0 0 3vh;
+  font-size: 0.8rem;
+  line-height: 2.2;
+}
+
+.intro__credit { margin: 0; font-size: 0.8rem; letter-spacing: 0.03em; }
+.intro__credit a { text-decoration: none; border-bottom: 1px solid var(--text); }
+
+/* ---------- Cards ---------- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4vw;
+  margin-bottom: 5vh;
+}
+
+.card {
+  position: relative;
+  flex: 1 1 calc(33.333% - 1vw);
+  min-width: 0;
+  min-height: 24vw;
+  max-height: 14.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 7%;
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: filter 0.2s;
+}
+
+.card:hover, .card:focus-visible { filter: brightness(1.08); }
+.card:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+.card__title {
+  margin: 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.card__icon {
+  width: 38%;
+  margin-top: auto;
+  margin-bottom: 14%;
+  opacity: 0.55;
+}
+
+.card--orange { background: var(--orange); }
+.card--green  { background: var(--green); }
+.card--teal   { background: var(--teal); }
+
+/* Тайлы с «фото»: тёмная подложка вместо картинок.
+   Чтобы вставить настоящее фото, добавьте в правило
+   background-image: url("../img/photo.jpg"); */
+.card--photo { background-color: #555; background-size: cover; background-position: center; }
+.card--photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(60, 60, 60, 0.55);
+}
+
+.card--consult {
+  background-image:
+    radial-gradient(circle at 30% 80%, #9a9a9a 0 12%, transparent 13%),
+    linear-gradient(160deg, #888 0%, #6a6a6a 45%, #aaa 100%);
+}
+.card--invest {
+  background-image:
+    radial-gradient(circle at 25% 25%, #cfcfcf 0 10%, transparent 11%),
+    radial-gradient(circle at 75% 60%, #e0e0e0 0 14%, transparent 15%),
+    linear-gradient(200deg, #9c9c9c 0%, #555 100%);
+}
+.card--startup {
+  background-image:
+    linear-gradient(90deg, #c9a39a 0 8%, #8fa5a8 8% 16%, #d8cf9a 16% 24%, transparent 24%),
+    linear-gradient(150deg, #8d8d8d 0%, #4b4b4b 100%);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 13vh;
+  padding: 2rem 1rem;
+  background: var(--dark);
+  color: #fff;
+  text-align: center;
+}
+
+.footer p { width: 40%; margin: 0; font-size: 0.65rem; line-height: 1.7; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .container { width: 90%; }
+  .intro__title { font-size: 1.8rem; }
+  .intro__text { width: 90%; }
+  .card__title { font-size: 0.9rem; }
+  .footer p { width: 70%; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .container { width: 92%; }
+  .nav { gap: 1rem; }
+  .intro__title { font-size: 1.5rem; }
+  .intro__text { width: 100%; line-height: 1.9; }
+
+  .cards { gap: 3vw; }
+  .card {
+    flex: 1 1 calc(50% - 2vw);
+    min-height: 42vw;
+    padding-top: 10%;
+  }
+  .card__title { font-size: 0.8rem; }
+  .card__icon { width: 42%; margin-bottom: 10%; }
+  .footer p { width: 90%; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 400px) {
+  .card { flex: 1 1 100%; min-height: 38vh; }
+  .card__icon { width: 30%; }
+}
